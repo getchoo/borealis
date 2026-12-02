@@ -19,6 +19,7 @@ in
 
 {
   imports = [
+    inputs.comin.nixosModules.default
     inputs.getchpkgs.nixosModules.systemd-discord-notifier
   ];
 
@@ -41,19 +42,6 @@ in
     boot.tmp.cleanOnBoot = lib.mkDefault true;
 
     borealis = {
-      pull-update = {
-        enable = true;
-
-        timer = {
-          OnCalendar = "minutely";
-          RandomizedDelaySec = "30";
-        };
-
-        settings = {
-          flakeref = "github:getchoo/borealis";
-        };
-      };
-
       users.system.enable = true;
     };
 
@@ -97,6 +85,17 @@ in
     ];
 
     services = {
+      comin = {
+        enable = true;
+        remotes = [
+          {
+            name = "origin";
+            url = "https://github.com/getchoo/borealis.git";
+            branches.main.name = "main";
+          }
+        ];
+      };
+
       systemd-discord-notifier = {
         enable = true;
 

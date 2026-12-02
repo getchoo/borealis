@@ -57,6 +57,15 @@
       };
     };
 
+    comin = {
+      url = "github:nlewo/comin";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+        flake-compat.follows = "";
+      };
+    };
+
     getchpkgs = {
       url = "github:getchoo/getchpkgs";
       inputs.nixpkgs.follows = "nixpkgs";
