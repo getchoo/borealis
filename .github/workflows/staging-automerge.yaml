@@ -37,8 +37,9 @@ jobs:
         run: |
           set -euo pipefail
 
-          if ! gh pr list --base "$HEAD" --head "$HEAD" | grep -q .; then
+          if ! gh pr list --repo "$GH_REPO" --base "$HEAD" --head "$HEAD" | grep -q .; then
             gh pr create \
+              --repo "$GH_REPO" \
               --base "$BASE" \
               --head "$HEAD" \
               --title "staging $(date +'%Y-%m-%d')" \
