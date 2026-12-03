@@ -43,6 +43,6 @@ jobs:
               --base "$BASE" \
               --head "$HEAD" \
               --title "staging $(date +'%Y-%m-%d')" \
-              --fill | \
+              --body "Automatic pull request created by staging-automerge.yaml" | \
               xargs gh pr merge --auto --merge
           fi
