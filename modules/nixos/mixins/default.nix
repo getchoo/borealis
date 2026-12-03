@@ -4,7 +4,7 @@
   imports = [
     # NixOS-specific imports for ../shared/mixins
     inputs.home-manager.nixosModules.home-manager
-    inputs.lix-module.nixosModules.default
+    inputs.lix.nixosModules.default
 
     ./acme.nix
     ./agenix.nix
