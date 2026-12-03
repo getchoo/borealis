@@ -81,6 +81,8 @@ in
             input: !(lib.attrValues { inherit (final.python3Packages) notify2 psutil; } |> lib.elem input)
           ) oldAttrs.pythonPath;
         });
+
+        nix = final.lixPackageSets.latest.lix;
       })
     ];
 

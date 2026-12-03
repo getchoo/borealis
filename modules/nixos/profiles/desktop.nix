@@ -20,6 +20,8 @@ in
       pkgs.wl-clipboard
     ];
 
+    lix.enable = true;
+
     programs = {
       _1password-gui.enable = lib.mkDefault (
         config.services.xserver.enable && config.programs._1password.enable

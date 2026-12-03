@@ -6,7 +6,7 @@ inputs:
   variant:
     description: "Nix implementation to install. Either Nix, Lix, or Dix"
     required: true
-    default: "Nix"
+    default: "Lix"
 
 runs:
   using: composite
@@ -18,7 +18,3 @@ runs:
     - name: Install Lix
       if: ${{ inputs.variant == 'Lix' }}
       uses: samueldr/lix-gha-installer-action@v1
-
-    - name: Install Determinate Nix
-      if: ${{ inputs.variant == 'Dix' }}
-      uses: DeterminateSystems/determinate-nix-action@v3
