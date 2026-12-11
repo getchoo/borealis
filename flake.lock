@@ -195,11 +195,11 @@
         "pre-commit-hooks": []
       },
       "locked": {
-        "lastModified": 1796776089,
-        "narHash": "sha256-gYGnYR0DLYV8Elb8BlOjN0ppBmQjIskMV5MJtT9d89o=",
-        "rev": "5ec6cf3ac9003195836d0b71680856ebea7c78b7",
+        "lastModified": 1796927117,
+        "narHash": "sha256-euBrjwCVp8NL5vUdnuvrU9JVHjE/CBqwy6cCM0CJmrI=",
+        "rev": "18d2b566ec084ec6363c4cc32a49f2a5d245f41d",
         "type": "tarball",
-        "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/5ec6cf3ac9003195836d0b71680856ebea7c78b7.tar.gz?rev=5ec6cf3ac9003195836d0b71680856ebea7c78b7"
+        "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/18d2b566ec084ec6363c4cc32a49f2a5d245f41d.tar.gz?rev=18d2b566ec084ec6363c4cc32a49f2a5d245f41d"
       },
       "original": {
         "type": "tarball",
@@ -269,11 +269,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "lastModified": 1796840808,
+        "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.zst?lastModified=1796541329&rev=f13cc2263db2091fb4650f8029eb334455cbde33"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.zst?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884"
       },
       "original": {
         "type": "tarball",
