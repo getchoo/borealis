@@ -25,11 +25,6 @@
         nix-direnv.enable = true;
       };
 
-      eza = {
-        enable = true;
-        icons = "auto";
-      };
-
       fd.enable = true;
       fish.enable = true;
       git.enable = true;

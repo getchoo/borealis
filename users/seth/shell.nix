@@ -23,6 +23,7 @@
       diff = "diff --color=auto";
       g = "git";
       gs = "g status";
+      ls = "ls --color=auto";
     };
   };
 }

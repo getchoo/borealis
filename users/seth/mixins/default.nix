@@ -13,7 +13,6 @@
     ./jj.nix
     ./mangohud.nix
     ./niri.nix
-    ./nu.nix
     ./plasma.nix
     ./spotifyd.nix
     ./ssh.nix
