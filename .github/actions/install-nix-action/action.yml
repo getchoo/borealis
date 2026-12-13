@@ -13,8 +13,14 @@ runs:
   steps:
     - name: Install Nix
       if: ${{ inputs.variant == 'Nix' }}
-      uses: NixOS/nix-installer-action@main
+      uses: NixOS/nix-installer-action@v1
+      with:
+        extra-conf: |
+          extra-experimental-features = pipe-operators
 
     - name: Install Lix
       if: ${{ inputs.variant == 'Lix' }}
-      uses: samueldr/lix-gha-installer-action@v1
+      uses: samueldr/lix-gha-installer-action@v2026-06-15
+      with:
+        extra_nix_config: |
+          extra-experimental-features = pipe-operator

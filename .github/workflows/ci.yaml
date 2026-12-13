@@ -43,7 +43,7 @@ jobs:
             --fallback --print-build-logs
 
   build:
-    name: Build (nixosConfigurations.${{ matrix.nixosConfiguration}})
+    name: Build (${{ matrix.attr }})
 
     needs: check
 
@@ -51,12 +51,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - nixosConfiguration: glados
-          - nixosConfiguration: glados-wsl
-          - nixosConfiguration: atlas
+          - attr: nixosConfigurations.glados.config.system.build.toplevel
+          - attr: nixosConfigurations.glados-wsl.config.system.build.toplevel
+          - attr: nixosConfigurations.atlas.config.system.build.toplevel
             os: ubuntu-24.04-arm
 
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os || 'ubuntu-24.04' }}
 
     steps:
       - name: Checkout repository
@@ -87,11 +87,9 @@ jobs:
 
       - name: Run flake checks
         env:
-          config: ${{ matrix.nixosConfiguration }}
+          attr: ${{ matrix.attr }}
         run: |
-          nix build \
-            --fallback --print-build-logs \
-            ".#nixosConfigurations.$config.system.build.toplevel"
+          nix build --fallback --print-build-logs ".#$attr"
 
   build-gate:
     name: Build gate
@@ -103,6 +101,6 @@ jobs:
 
     steps:
       - name: Exit with error
-        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        if: ${{ !contains(needs.*.result, 'success') }}
         run: |
           exit 1
