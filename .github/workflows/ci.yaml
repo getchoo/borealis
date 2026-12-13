@@ -56,7 +56,7 @@ jobs:
           - nixosConfiguration: atlas
             os: ubuntu-24.04-arm
 
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os || 'ubuntu-24.04' }}
 
     steps:
       - name: Checkout repository
