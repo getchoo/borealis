@@ -31,10 +31,6 @@
 
   nixpkgs.hostPlatform = "x86_64-linux";
 
-  services = {
-    tailscale.enable = false;
-  };
-
   system.stateVersion = "23.11";
 
   virtualisation = {

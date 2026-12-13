@@ -10,11 +10,9 @@
     ./git.nix
     ./gnome.nix
     ./gpg.nix
-    ./jj.nix
     ./mangohud.nix
     ./niri.nix
     ./plasma.nix
-    ./spotifyd.nix
     ./ssh.nix
     ./vim.nix
   ];

@@ -36,9 +36,5 @@ in
         ];
       };
     };
-
-    services = {
-      tailscale.enable = lib.mkDefault true;
-    };
   };
 }
