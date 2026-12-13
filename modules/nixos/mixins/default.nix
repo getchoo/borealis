@@ -19,7 +19,6 @@
     ./plasma.nix
     ./resolved.nix
     ./security.nix
-    ./tailscale.nix
     ./users.nix
     ./wsl.nix
     ./xserver.nix
