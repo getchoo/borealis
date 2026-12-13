@@ -13,32 +13,105 @@
   };
 
   outputs =
-    inputs:
+    { self, nixpkgs, ... }@inputs:
 
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+    let
+      inherit (nixpkgs) lib;
+
       systems = [
         "x86_64-linux"
         "aarch64-linux"
         "aarch64-darwin"
       ];
 
-      imports = [
-        inputs.getchpkgs.flakeModules.configurations
+      forAllSystems = lib.genAttrs systems;
+      applyToAttrs = fn: attrs: lib.const fn |> lib.flip lib.mapAttrs attrs;
+      selectForSystem = system: applyToAttrs (v: v.${system} or v) |> applyToAttrs;
 
-        ./dev
-        ./modules
-        ./systems
-        ./users
-      ];
+      inputsFor = forAllSystems (lib.flip selectForSystem inputs);
+      nixpkgsFor = forAllSystems (system: inputsFor.${system}.nixpkgs.legacyPackages);
+
+      systemInputsModule = { pkgs, ... }: {
+        _module.args = {
+          inputs' = inputsFor.${pkgs.stdenv.hostPlatform.system};
+        };
+      };
+
+      nixosSystem =
+        args:
+        lib.nixosSystem (
+          args
+          // {
+            modules = [ systemInputsModule ] ++ args.modules or [ ];
+            specialArgs = {
+              inherit inputs self;
+            }
+            // args.specialArgs or { };
+          }
+        );
+    in
+
+    {
+      devShells = forAllSystems (
+        system:
+
+        let
+          pkgs = nixpkgsFor.${system};
+          inputs' = inputsFor.${system};
+          self' = inputs'.self;
+        in
+
+        {
+          default = pkgs.mkShellNoCC {
+            packages = [
+              # For CI
+              pkgs.zizmor
+
+              # Nix tools
+              pkgs.nil
+              pkgs.statix
+              self'.formatter
+
+              pkgs.just
+
+              inputs'.agenix.packages.agenix
+            ];
+          };
+
+        }
+      );
+
+      formatter = forAllSystems (system: nixpkgsFor.${system}.nixfmt);
+
+      nixosConfigurations = applyToAttrs nixosSystem {
+        glados = {
+          modules = [ ./systems/glados ];
+        };
+
+        glados-wsl = {
+          modules = [ ./systems/glados-wsl ];
+        };
+
+        atlas = {
+          modules = [ ./systems/atlas ];
+        };
+      };
+
+      nixosModules = {
+        default = {
+          imports = [
+            ./modules/shared
+            ./modules/nixos/custom
+            ./modules/nixos/mixins
+            ./modules/nixos/profiles
+            ./modules/nixos/users
+          ];
+        };
+      };
     };
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
-    };
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -61,7 +134,7 @@
       url = "github:nlewo/comin";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
+        treefmt-nix.follows = "";
         flake-compat.follows = "";
       };
     };
@@ -122,11 +195,6 @@
         nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "";
       };
-    };
-
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 }
