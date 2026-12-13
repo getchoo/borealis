@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -36,7 +35,6 @@ in
 
     nixpkgs = {
       config.allowUnfree = true;
-      overlays = import ../overlays.nix inputs;
     };
   };
 }

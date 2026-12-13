@@ -13,6 +13,10 @@ let
 in
 
 {
+  imports = [
+    (inputs.self + "/users/seth/overlays.nix")
+  ];
+
   options.borealis.users.seth = {
     enable = lib.mkEnableOption "Seth's user & home configurations";
   };
@@ -27,8 +31,6 @@ in
         home-manager.users.seth = {
           imports = [ (inputs.self + "/users/seth") ];
         };
-
-        nixpkgs.overlays = import (inputs.self + "/users/seth/overlays.nix") inputs;
       }
 
       (lib.mkIf isDarwin {

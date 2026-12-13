@@ -2,6 +2,7 @@
   imports = [
     ./custom
     ./mixins
+    ./overlays.nix
     ./profiles
     ./programs.nix
     ./shell.nix
