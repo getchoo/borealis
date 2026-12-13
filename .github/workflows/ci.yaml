@@ -103,6 +103,6 @@ jobs:
 
     steps:
       - name: Exit with error
-        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        if: ${{ !contains(needs.*.result, 'success') }}
         run: |
           exit 1
