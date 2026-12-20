@@ -104,11 +104,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797083235,
-        "narHash": "sha256-Vfn5lcU0IDoO2U1X/2cZGHUaZWwXTkx0anfocxXw7X0=",
+        "lastModified": 1797652747,
+        "narHash": "sha256-2Ri6BfnGbD8MbIQHOsOlIoXr6wkHm1oGvH8YzdfeFOU=",
         "owner": "getchoo",
         "repo": "getchvim",
-        "rev": "fce630909d3430e2ce8cb070e2744349a6e51cc9",
+        "rev": "c60851ec4153eb6ea0b781cc4125ac9fbdd837e1",
         "type": "github"
       },
       "original": {
@@ -124,11 +124,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797631142,
-        "narHash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I=",
+        "lastModified": 1797701612,
+        "narHash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "6249d08823f93dc35cb6fdfaeab58acce9de216a",
+        "rev": "3c830b3ed879d0919da958ec9f3e30ab54e736bc",
         "type": "github"
       },
       "original": {
@@ -173,11 +173,11 @@
         "pre-commit-hooks": []
       },
       "locked": {
-        "lastModified": 1797615447,
-        "narHash": "sha256-FhviUFLAHYDV39YsZ9Ph6qyq1ocyXc3gIddFDtBD4s4=",
-        "rev": "42bb3193a8177a4364ce44536bd952175103f81f",
+        "lastModified": 1797692801,
+        "narHash": "sha256-FdX3a6ugC45qffxp0jbGqeABC36MgIj5VCZkj2mchlc=",
+        "rev": "6ed1557179f1e7903f71b20a20d13775b300a96c",
         "type": "tarball",
-        "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/42bb3193a8177a4364ce44536bd952175103f81f.tar.gz?rev=42bb3193a8177a4364ce44536bd952175103f81f"
+        "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/6ed1557179f1e7903f71b20a20d13775b300a96c.tar.gz?rev=6ed1557179f1e7903f71b20a20d13775b300a96c"
       },
       "original": {
         "type": "tarball",
